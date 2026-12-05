@@ -1,0 +1,100 @@
+/* Word Brew — a dark cauldron look: deep purple, warm gold, readable at a glance. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #171224; color: #f5efe6;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { min-height: 100vh; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; }
+#app { max-width: 1120px; margin: 0 auto; padding: 12px 20px 32px; }
+
+.topbar { display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 8px; padding: 6px 2px 14px; }
+.brand { font-size: 20px; font-weight: 800; letter-spacing: 1px; }
+.brand em { font-style: normal; font-weight: 400; color: #b3a8c9; font-size: 14px; margin-left: 6px; }
+.chips { display: flex; gap: 8px; }
+.chip { background: #2b2342; border: 1px solid #3d335c; border-radius: 999px;
+  padding: 5px 12px; font-size: 14px; }
+
+.screen h1 { font-size: 52px; margin: 8px 0 4px; letter-spacing: 2px; }
+.tagline { font-size: 19px; color: #b3a8c9; margin: 0 0 18px; }
+
+.howto { background: #221b33; border: 1px solid #3d335c; border-radius: 14px; padding: 18px 22px; }
+.howto h2 { margin: 0 0 10px; font-size: 20px; color: #f2c94c; }
+.howto ol { margin: 0; padding-left: 22px; font-size: 16.5px; line-height: 1.55; }
+.howto li { margin-bottom: 8px; }
+.controls { margin: 12px 0 0; font-size: 15px; color: #b3a8c9; }
+
+.start-row { display: flex; gap: 12px; margin: 20px 0 8px; flex-wrap: wrap; }
+button { font: inherit; color: #f5efe6; background: #2b2342; border: 1px solid #4a3f6b;
+  border-radius: 10px; padding: 10px 16px; cursor: pointer; }
+button:hover { background: #372d52; }
+button.big { font-size: 18px; padding: 13px 22px; font-weight: 700; }
+button.primary { background: #f2c94c; color: #241a05; border-color: #f2c94c; }
+button.primary:hover { background: #ffd964; }
+.fine { color: #b3a8c9; font-size: 14px; }
+
+/* ---- play screen ---- */
+.hud { display: flex; gap: 12px; }
+.hud-box { background: #221b33; border: 1px solid #3d335c; border-radius: 12px;
+  padding: 8px 16px; min-width: 110px; }
+.hud-box.timer { flex: 1; }
+.hud-label { display: block; font-size: 12px; letter-spacing: 2px; color: #b3a8c9; }
+.hud-value { font-size: 26px; font-weight: 800; }
+.timebar { height: 8px; background: #171224; border-radius: 99px; margin-top: 6px; overflow: hidden; }
+.timebar div { height: 100%; background: #7ed957; border-radius: 99px; }
+.timebar div.low { background: #ff6b6b; }
+
+.round-label { color: #b3a8c9; margin: 14px 0 8px; font-size: 15px; }
+.cauldron { display: flex; gap: 10px; justify-content: center; background: #221b33;
+  border: 2px solid #4a3f6b; border-radius: 16px; padding: 18px 12px; flex-wrap: wrap; }
+.tile { width: 76px; height: 84px; border-radius: 12px; border: 2px solid var(--el);
+  background: #171224; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 0; box-shadow: 0 0 0 0 transparent; }
+.tile:hover { transform: translateY(-2px); }
+.tile-letter { font-size: 34px; font-weight: 800; line-height: 1; }
+.tile-el { font-size: 17px; margin-top: 4px; }
+.tile.picked { background: var(--el); opacity: 0.45; transform: translateY(4px); }
+.tile.picked .tile-letter { color: #171224; }
+
+.wordline { min-height: 58px; display: flex; gap: 6px; justify-content: center;
+  align-items: center; margin: 14px 0 4px; }
+.wordline span { font-size: 34px; font-weight: 800; color: #f2c94c;
+  border-bottom: 3px solid #f2c94c; padding: 0 4px; }
+.wordline .placeholder { font-size: 17px; font-weight: 400; color: #b3a8c9; border: none; }
+.feedback { text-align: center; font-size: 18px; min-height: 26px; margin: 6px 0 12px; }
+.feedback.good { color: #7ed957; font-weight: 700; }
+.feedback.bad { color: #ff6b6b; }
+.feedback.info { color: #b3a8c9; }
+
+.actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+.brewed { background: #221b33; border: 1px solid #3d335c; border-radius: 14px; padding: 12px 18px; }
+.brewed h2 { margin: 0 0 8px; font-size: 17px; color: #f2c94c; }
+.brewed ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.brewed li { font-size: 16px; }
+.brewed li.empty { color: #b3a8c9; }
+.brewed-word { font-weight: 700; }
+.twist-tag { background: #f2c94c; color: #241a05; border-radius: 6px; font-size: 12px;
+  font-weight: 800; padding: 2px 6px; margin-left: 6px; }
+.brewed-points { color: #7ed957; font-weight: 700; margin-left: 6px; }
+.legend { text-align: center; color: #b3a8c9; font-size: 14.5px; }
+
+/* ---- game over ---- */
+.screen.over { text-align: center; }
+.newbest { font-size: 22px; font-weight: 800; color: #f2c94c; margin: 6px 0; }
+.final-score { font-size: 84px; font-weight: 800; color: #f2c94c; margin: 8px 0 0; line-height: 1; }
+.final-label { color: #b3a8c9; font-size: 17px; margin: 8px 0 20px; }
+.stats { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 22px; }
+.stat { background: #221b33; border: 1px solid #3d335c; border-radius: 12px;
+  padding: 14px 20px; min-width: 130px; }
+.stat-value { display: block; font-size: 26px; font-weight: 800; }
+.stat-label { font-size: 13px; color: #b3a8c9; letter-spacing: 1px; }
+.screen.over .start-row { justify-content: center; }
+
+@media (max-width: 640px) {
+  .screen h1 { font-size: 38px; }
+  .tile { width: 56px; height: 64px; }
+  .tile-letter { font-size: 26px; }
+  .hud-box { min-width: 84px; padding: 6px 10px; }
+  .hud-value { font-size: 20px; }
+  .wordline span { font-size: 26px; }
+}
